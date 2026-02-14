@@ -1,6 +1,7 @@
 import os
 import sys
 from ollama import Client
+from resumate.cli.args.parser import parse
 
 def main():
     api_key = os.environ.get('OLLAMA_API_KEY')
@@ -8,24 +9,15 @@ def main():
     if not api_key:
         raise RuntimeError('An Ollama API key is required')
 
+    args = parse()
+
     url = 'https://ollama.com'
     headers = {'Authorization': 'Bearer ' + api_key}
-
     client = Client(host=url, headers=headers)
-
+    model = args.model
     messages = [
       {'role': 'user', 'content': 'Why is the sky blue?'},
     ]
-
-    model = 'gpt-oss:20b'
-
-    has_valid_args = len(sys.argv) == 3
-    if has_valid_args:
-        first_arg = sys.argv[1]
-        second_arg = sys.argv[2]
-
-        if first_arg == '--model' or first_arg == '-m':
-            model = second_arg
 
     print("Looking for model:", model)
     response = client.chat(
