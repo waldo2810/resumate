@@ -5,7 +5,7 @@ Takes in your resume, adjusts it to a job description and gives you a cover lett
 ## TODO
 
 - [x] Strengthen args validation
-- [ ] Accept PDF as arg
-- [ ] Read PDF contents
+- [x] Accept PDF/docx as arg
+- [ ] Read PDF/docx contents
 - [ ] Accept Job Description as arg
 - [ ] Read Job Description as arg
