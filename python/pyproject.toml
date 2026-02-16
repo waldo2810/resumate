@@ -1,6 +1,0 @@
-[project]
-name = "resumate"
-version = "0.1.0"
-
-[project.scripts]
-resumate = "resumate.main:main"
