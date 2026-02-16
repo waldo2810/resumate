@@ -20,13 +20,13 @@ def main():
     ]
 
     print("Looking for model:", model)
-    response = client.chat(
-        model=model,
-        messages=messages,
-        stream=False
-    )
-
-    print(response.message.content, end='', flush=True)
-
+#     response = client.chat(
+#         model=model,
+#         messages=messages,
+#         stream=False
+#     )
+#
+#     print(response.message.content, end='', flush=True)
+#
 if __name__ == "__main__":
     main()
