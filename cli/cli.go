@@ -3,9 +3,10 @@ package cli
 import (
 	"fmt"
 	"log"
+	"os"
 	"resumate/cli/internal/args"
 	"resumate/cli/internal/validator/files"
-	"resumate/generate"
+	"resumate/tailor"
 )
 
 func Run(argv []string) {
@@ -16,12 +17,11 @@ func Run(argv []string) {
 		log.Fatalf("File is not valid. Valid files: %s", VALID_FILE_TYPES)
 		return
 	}
-	exists, err := files.Exists(options.Resume)
-	if !exists {
+	file, err := os.Open(options.Resume)
+	if err != nil {
 		log.Fatalf("Error opening file: %s\n", err)
 		return
 	}
-	fmt.Printf("Generating tailoring with options: %+v\n", options)
-	res := generate.Tailor(options.Model)
+	res := tailor.Resume(file, options.Model)
 	fmt.Printf("Generated: %+v\n", res)
 }
