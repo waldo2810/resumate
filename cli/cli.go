@@ -3,7 +3,6 @@ package cli
 import (
 	"fmt"
 	"log"
-	"os"
 	"resumate/cli/internal/args"
 	"resumate/cli/internal/validator/files"
 	"resumate/tailor"
@@ -17,11 +16,11 @@ func Run(argv []string) {
 		log.Fatalf("File is not valid. Valid files: %s", VALID_FILE_TYPES)
 		return
 	}
-	file, err := os.Open(options.Resume)
-	if err != nil {
-		log.Fatalf("Error opening file: %s\n", err)
-		return
-	}
-	res := tailor.Resume(file, options.Model)
+	// file, err := os.Open(options.Resume)
+	// if err != nil {
+	// 	log.Fatalf("Error opening file: %s\n", err)
+	// 	return
+	// }
+	res := tailor.Resume(options.Resume, "pdf", options.Model)
 	fmt.Printf("Generated: %+v\n", res)
 }
